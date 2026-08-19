@@ -1,4 +1,4 @@
-# Changes 001–011
+# Changes 001–014
 
 Each folder holds one `proposal.md` following the anatomy in
 `content/methods/spec-driven-agents.md` §3: Why · What Changes · Impact (incl. what is
@@ -6,3 +6,8 @@ NOT touched) · Design · Spec Delta (WHEN/THEN scenarios) · Tasks (TDD-ordered
 a manual Live DoD group) · Notes for the implementer (hard fences).
 
 Execute strictly in order. Archive after the live DoD, then start the next.
+
+Numbering notes: 012 (identity block — portrait, whoami, proof strip) was never opened; it
+waits on the portrait asset, and 013 delivered its "name visible" requirement early. 014 was
+written after implementation, from an operator-directed live session — the exception, not the
+pattern: a proposal normally precedes its code.
