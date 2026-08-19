@@ -57,6 +57,16 @@ the proposal's final task group, on a Vercel preview URL. A green Track A alone 
   must use `--webpack` (see `dev:webpack`/`build:webpack` scripts). Vercel builds on an
   ASCII Linux path, so Turbopack is fine there. Durable fix: move the repo to an
   ASCII-only path (also avoids OneDrive syncing `node_modules`/`.next`).
+- (2026-08) A `<canvas>` is a REPLACED element: `position: fixed; inset: 0` does NOT
+  stretch it — with `width/height: auto` its CSS box equals the backing store. The trail
+  sized that store as `innerWidth × dpr`, so at 125/150% display scaling (any ordinary 1080p
+  laptop) the element became dpr× the viewport, anchored top-left, and the stars drew that
+  far right of and below the cursor. Pin full-viewport canvases in CSS and size buffers from
+  `clientWidth/clientHeight`. `.bgmap` was already pinned — which is why only the trail drifted.
+- (2026-08) First raster image in the project (the credential badge): Tailwind's preflight
+  sets `img { max-width: 100% }`, so an `<img>` inside a flex row gets squeezed to the
+  shrunk box width while an explicit `height` holds — a distorted 44×88 sliver. Fixed-size
+  images need `max-width: none` plus `flex: none` on the wrapping `<picture>`.
 - (2026-07) Tailwind is v4 (CSS-first) but the stack doc says `tailwind.config.ts`.
   Reconciled: tokens live in `tailwind.config.ts` (single source), loaded via
   `@config "../tailwind.config.ts"` in `globals.css`; raw CSS vars mirrored into `:root`

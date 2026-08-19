@@ -2,7 +2,9 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useReducedMotion } from "@/lib/motion";
+import { useFinePointer } from "@/lib/pointer";
 import {
+  bufferSize,
   createPool,
   movedEnough,
   spawnParticles,
@@ -12,20 +14,22 @@ import {
 } from "@/lib/canvas/trail";
 
 /**
- * Full-page star trail (proposal 003). Pointer events cover mouse AND touch, so a finger
- * drag leaves stars; pointerdown drops a ripple ring. Input-agnostic and capped
- * (lib/canvas/trail). Never mounts under reduced motion — hence the mounted-gate, which
- * also keeps SSR and the first client render as `null` (no hydration mismatch).
+ * Full-page star trail (proposal 003). A cursor decoration: it mounts only for a hovering,
+ * fine pointer — on phones and tablets a finger drag is a SCROLL, and trailing stars behind
+ * it was both wrong and wasteful. `pointerdown` drops a ripple ring. Pool capped in
+ * lib/canvas/trail. Never mounts under reduced motion — hence the mounted-gate, which also
+ * keeps SSR and the first client render as `null` (no hydration mismatch).
  */
 export function StarTrail() {
   const reduced = useReducedMotion();
+  const fine = useFinePointer();
   const [mounted, setMounted] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => setMounted(true), []);
 
   useEffect(() => {
-    if (!mounted || reduced) return;
+    if (!mounted || reduced || !fine) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d");
@@ -38,13 +42,18 @@ export function StarTrail() {
     let ly = -99;
     let raf = 0;
 
+    // Measure the ELEMENT, not the window: the canvas is intrinsically sized unless CSS
+    // pins it (`.star-trail` sets width/height 100%), and a buffer taken from
+    // `window.innerWidth * dpr` used to inflate the box itself — stars landed dpr× to the
+    // right of the cursor at 125/150% display scaling. clientWidth also excludes the
+    // scrollbar gutter, so client coordinates map 1:1 onto drawing coordinates.
     const size = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      W = window.innerWidth;
-      H = window.innerHeight;
-      canvas.width = W * dpr;
-      canvas.height = H * dpr;
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      W = canvas.clientWidth;
+      H = canvas.clientHeight;
+      const { w, h, scale } = bufferSize(W, H, window.devicePixelRatio);
+      canvas.width = w;
+      canvas.height = h;
+      ctx.setTransform(scale, 0, 0, scale, 0, 0);
     };
     size();
 
@@ -90,9 +99,9 @@ export function StarTrail() {
       window.removeEventListener("pointerdown", onDown);
       window.removeEventListener("resize", onResize);
     };
-  }, [mounted, reduced]);
+  }, [mounted, reduced, fine]);
 
-  if (!mounted || reduced) return null;
+  if (!mounted || reduced || !fine) return null;
 
   return <canvas ref={canvasRef} className="star-trail" aria-hidden />;
 }

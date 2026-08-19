@@ -86,9 +86,15 @@ button {
 /* ---------- hero (003) — ported from mockup .hero / .orb-wrap / .hl ---------- */
 
 /* Full-page star trail: above content, never intercepts pointer events. */
+/* `width/height: 100%` is load-bearing, not decoration: a canvas is a REPLACED element, so
+ * `inset: 0` alone leaves it intrinsically sized — the CSS box would follow the backing
+ * store (viewport × dpr, anchored top-left) and every star would land dpr× right of and
+ * below the cursor at 125/150% display scaling. Same pinning as `.bgmap`. */
 .star-trail {
   position: fixed;
   inset: 0;
+  width: 100%;
+  height: 100%;
   z-index: 3;
   pointer-events: none;
 }
@@ -440,6 +446,85 @@ button {
     opacity: 1;
     transform: none;
   }
+}
+
+/* Card + attached chip in one grid cell (013). The twin card is itself an anchor, so its
+ * award chip cannot live inside it (nested interactive content); the stack keeps them in the
+ * same column and stretches the card so the row still aligns. */
+.card-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card-stack > .card {
+  flex: 1;
+}
+/* Cross-reference chip: amber = interactive/now. Scrolls to the credential row (013). */
+.award-chip {
+  align-self: flex-start;
+  font-family: var(--mono);
+  font-size: 11px;
+  color: var(--ink-mute);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 4px 9px;
+  transition: color 0.2s, border-color 0.2s;
+}
+.award-chip:hover,
+.award-chip:focus-visible {
+  color: var(--amber);
+  border-color: var(--amber);
+}
+
+/* ---------- credential row (013) — the Nebius award inside its hackathon card ---------- */
+
+/* The anchor the twin chip jumps to; clears the 38px fixed statusline like every anchor. */
+.award-row {
+  scroll-margin-top: 70px;
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+}
+.award-link {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.award-text {
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--ink-dim);
+  transition: color 0.2s;
+  overflow-wrap: anywhere;
+}
+a.award-link:hover .award-text,
+a.award-link:focus-visible .award-text {
+  color: var(--ink);
+}
+/* The credential ships in its OWN colors (013 §Design) — never recolored, only quieted. The
+ * idle state is a filter, not an animation, so reduced motion can clear it outright below. */
+.award-badge {
+  display: block;
+  flex: none;
+  width: 88px;
+  height: 88px;
+}
+.award-badge img {
+  display: block;
+  /* `max-width: none` beats the preflight `img { max-width: 100% }`: inside a flex row the
+   * picture box would otherwise squeeze the badge into a distorted 44×88 sliver. */
+  max-width: none;
+  width: 88px;
+  height: 88px;
+  filter: saturate(0.35);
+  opacity: 0.75;
+  transition: filter 0.3s ease, opacity 0.3s ease;
+}
+.award-badge:hover img,
+a.award-link:hover .award-badge img,
+a.award-link:focus-visible .award-badge img {
+  filter: none;
+  opacity: 1;
 }
 
 /* deckgen skin — blueprint blue (--dg-blue) confined to .card.dg (brand skins never leak). */
@@ -1857,6 +1942,14 @@ button.ext {
   .hero-sub,
   .hero-hints {
     transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+  /* 013: the credential badge idles desaturated via a FILTER, which the blanket net above
+   * cannot reach (it only shortens transitions). Reduced motion gets the badge as issued:
+   * full official color, static, nothing to bloom. */
+  .award-badge img {
+    filter: none !important;
     opacity: 1 !important;
     transition: none !important;
   }

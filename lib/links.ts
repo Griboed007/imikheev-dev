@@ -2,8 +2,17 @@
  * The URL registry. Every external URL, mailto, and copy string lives here — nothing
  * hardcodes a URL elsewhere (lib/CLAUDE.md). Footer, ⌘K, and cards all read from this.
  */
+/**
+ * Credly verification page for the Awesome Serverless Award / Serverless AI Champion
+ * credential (013). Typed `string | null` on purpose: the badge renders link-free while it
+ * is null — a missing verification page must never become a dead anchor.
+ */
+const credlyBadge: string | null =
+  "https://www.credly.com/badges/5cb9f4b2-d3dc-4627-a2d8-3d0ff3d72a90/public_url";
+
 export const links = {
   github: "https://github.com/Griboed007",
+  credlyBadge,
   linkedin: "https://www.linkedin.com/in/ivan-mikheev-313b53234/",
   instagram: "https://www.instagram.com/ivan_von_terrible",
   // Published contact address (010): a dedicated business gmail, chosen by the operator.

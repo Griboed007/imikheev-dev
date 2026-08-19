@@ -40,13 +40,20 @@ function stateOpacity(
 export function SystemMap({
   selectedId,
   onSelect,
+  onTrace,
 }: {
   selectedId: string | null;
   onSelect: (id: string) => void;
+  /** Reported so the owner can hold its idle tour while someone is reading a node. */
+  onTrace?: (id: string | null) => void;
 }) {
   const reduced = useReducedMotion();
   // Focus (hover/keyboard trace) is purely visual and local to the map.
   const [focusId, setFocusId] = useState<string | null>(null);
+  const trace = (id: string | null) => {
+    setFocusId(id);
+    onTrace?.(id);
+  };
   const gRefs = useRef(new Map<string, SVGGElement | null>());
   const lineRefs = useRef<(SVGLineElement | null)[]>([]);
 
@@ -158,10 +165,10 @@ export function SystemMap({
           tabIndex={0}
           role="button"
           aria-label={n.label}
-          onMouseEnter={() => setFocusId(n.id)}
-          onMouseLeave={() => setFocusId(null)}
-          onFocus={() => setFocusId(n.id)}
-          onBlur={() => setFocusId(null)}
+          onMouseEnter={() => trace(n.id)}
+          onMouseLeave={() => trace(null)}
+          onFocus={() => trace(n.id)}
+          onBlur={() => trace(null)}
           onClick={() => onSelect(n.id)}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {

@@ -98,3 +98,27 @@ export function stepRipples(pool: TrailPool): void {
     if (r.life <= 0) pool.ripples.splice(i, 1);
   }
 }
+
+/** Device-pixel-ratio cap for every canvas in the project (components/CLAUDE.md). */
+export const DPR_CAP = 2;
+
+/**
+ * Backing-store size for a canvas whose CSS box measures `cssW × cssH`, at the capped
+ * device pixel ratio. `scale` is what the 2D context must be transformed by.
+ *
+ * The CSS box has to be measured on the ELEMENT (clientWidth/clientHeight), never taken
+ * from `window.innerWidth`: a canvas is a replaced element, so `position: fixed; inset: 0`
+ * alone leaves it intrinsically sized — its CSS size follows the backing store. Feed that
+ * store viewport pixels × dpr and the element becomes dpr× the viewport, anchored top-left,
+ * so at dpr 1.25–1.5 every drawn point lands right of and below the pointer. Sizing from the
+ * element's own box keeps drawing coordinates equal to client coordinates at any ratio, and
+ * absorbs the scrollbar gutter for free.
+ */
+export function bufferSize(
+  cssW: number,
+  cssH: number,
+  dpr: number,
+): { w: number; h: number; scale: number } {
+  const scale = Math.min(dpr || 1, DPR_CAP);
+  return { w: Math.round(cssW * scale), h: Math.round(cssH * scale), scale };
+}

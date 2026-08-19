@@ -5,6 +5,7 @@ import { Card } from "@/components/cards/Card";
 import { links } from "@/lib/links";
 import { HACKATHONS, type HackLink } from "./hackathons";
 import { PressGlyph } from "./glyphs";
+import { AwardRow } from "./AwardRow";
 
 /** Amber skill pill (mockup `.hackskills .pill`). Written with explicit amber classes — no
  * ink-dim base — so there's no Tailwind class-order conflict to recolor around. */
@@ -44,6 +45,7 @@ export function HackathonsSection() {
             <span className="slug">{h.slug}</span>
             <h3>{h.title}</h3>
             <p>{h.body}</p>
+            {h.award ? <AwardRow /> : null}
             <div className="flex flex-wrap border-t border-line pt-3">
               {h.skills.map((s) => (
                 <HackPill key={s}>{s}</HackPill>

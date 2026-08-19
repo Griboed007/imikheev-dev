@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { Section } from "@/components/primitives/Section";
 import { links } from "@/lib/links";
+import { AWARD_ANCHOR } from "@/components/hackathons/award";
 import { Card } from "./Card";
 
 /** Metric chips row (mockup `.metrics`). Skin CSS recolors it for dg/tk cards. */
@@ -65,18 +66,26 @@ export function WorkSection() {
       note="the live ones wear their own colors — full case studies behind each"
     >
       <div className={`cards ${open ? "open" : ""}`.trim()}>
-        {/* geofence-twin — links into the case study */}
-        <Card as="link" href="/work/geofence-twin">
-          <span className="slug">geofence-twin · nebius serverless challenge</span>
-          <h3>Semantic digital twin for vehicle telemetry</h3>
-          <p>
-            Hybrid trajectory prediction and anomaly scoring over GPS streams, backed by a
-            SPARQL-queryable SAREF/RDF knowledge graph. Batch enrichment job plus a FastAPI
-            inference endpoint, fully containerized on Nebius.
-          </p>
-          <Metrics items={["roc-auc 0.8247", "24 380 triples", "1.9 s batch"]} />
-          <span className="go">read the case →</span>
-        </Card>
+        {/* geofence-twin — links into the case study. The award chip is a SIBLING of the
+            card, not a child: the card is itself one big anchor, and an anchor inside an
+            anchor is invalid HTML (the SSR parser splits it) and a nested-interactive a11y
+            failure. `.card-stack` keeps the pair in one grid cell, chip attached below. */}
+        <div className="card-stack">
+          <Card as="link" href="/work/geofence-twin">
+            <span className="slug">geofence-twin · nebius serverless challenge</span>
+            <h3>Semantic digital twin for vehicle telemetry</h3>
+            <p>
+              Hybrid trajectory prediction and anomaly scoring over GPS streams, backed by a
+              SPARQL-queryable SAREF/RDF knowledge graph. Batch enrichment job plus a
+              FastAPI inference endpoint, fully containerized on Nebius.
+            </p>
+            <Metrics items={["roc-auc 0.8247", "24 380 triples", "1.9 s batch"]} />
+            <span className="go">read the case →</span>
+          </Card>
+          <a className="award-chip" href={`#${AWARD_ANCHOR}`}>
+            ↳ awesome serverless award
+          </a>
+        </div>
 
         {/* deckgen — blueprint-blue skin, live product */}
         <Card as="ext" href={links.deckgen} variant="dg">

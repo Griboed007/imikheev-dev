@@ -1,10 +1,17 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Section } from "@/components/primitives/Section";
 import { StatusChip } from "@/components/primitives/StatusChip";
 import { Ext } from "@/components/primitives/Ext";
 import { nodeDetail } from "@/lib/graph";
+import { useReducedMotion } from "@/lib/motion";
+import {
+  AUTO_ADVANCE_MS,
+  HOLD_AFTER_SELECT_MS,
+  advanceDelay,
+  nextNodeId,
+} from "@/lib/map-cycle";
 import { SystemMap } from "./SystemMap";
 
 const BTN =
@@ -16,8 +23,30 @@ const BTN =
  * the map's `.sel` highlight stay in sync; hover-trace stays local to the map.
  */
 export function SystemMapSection() {
+  const reduced = useReducedMotion();
   const [selectedId, setSelectedId] = useState<string | null>(null);
+  // Absolute deadline for the next auto-advance, so time spent hovering still counts
+  // toward a selection's 20s hold — a visitor never pays the wait twice.
+  const [resumeAt, setResumeAt] = useState(() => Date.now() + AUTO_ADVANCE_MS);
+  // While a node is traced (hover / keyboard focus) the tour stands still rather than
+  // yanking the panel out from under the person reading it.
+  const [traced, setTraced] = useState(false);
   const detail = selectedId ? nodeDetail(selectedId) : null;
+
+  useEffect(() => {
+    if (reduced || traced) return;
+    const timer = setTimeout(() => {
+      setSelectedId((prev) => nextNodeId(prev));
+      setResumeAt(Date.now() + AUTO_ADVANCE_MS);
+    }, advanceDelay(Date.now(), resumeAt));
+    return () => clearTimeout(timer);
+  }, [reduced, traced, resumeAt]);
+
+  /** A hand-picked node wins: it holds for the full 20s before the tour resumes. */
+  const select = (id: string) => {
+    setSelectedId(id);
+    setResumeAt(Date.now() + HOLD_AFTER_SELECT_MS);
+  };
 
   return (
     <Section
@@ -42,7 +71,11 @@ export function SystemMapSection() {
           </span>
         </div>
 
-        <SystemMap selectedId={selectedId} onSelect={setSelectedId} />
+        <SystemMap
+          selectedId={selectedId}
+          onSelect={select}
+          onTrace={(id) => setTraced(id !== null)}
+        />
 
         <div className="node-detail">
           <div>

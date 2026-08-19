@@ -2,6 +2,7 @@
 
 import type { ReactNode, PointerEvent } from "react";
 import Link from "next/link";
+import { spotlightsFor } from "@/lib/pointer";
 import { cardClass, type CardVariant } from "./skins";
 
 /**
@@ -26,6 +27,9 @@ export function Card(props: Common & Poly) {
   const cls = cardClass(variant, xtra);
 
   const onPointerMove = (e: PointerEvent<HTMLElement>) => {
+    // A finger is not a cursor: a touch drag would light the spotlight under the thumb and
+    // leave it burning there, since nothing on a phone ever "moves away" (lib/pointer).
+    if (!spotlightsFor(e.pointerType)) return;
     const el = e.currentTarget;
     const r = el.getBoundingClientRect();
     el.style.setProperty("--mx", `${e.clientX - r.left}px`);

@@ -51,11 +51,12 @@ wrap 1060px / 24px gutters · section pad 104px (72 mobile) · radius 12 (cards)
 | accent glow | text-shadow pulse 3.2s ease-in-out |
 | caret / dots | blink 1.05s steps(1) · pulse 2.4s |
 | orb | 1700 pts, rot .0022/f + scroll spin (decay ×.9), parallax lerp .05, dpr≤2, IO-paused |
-| trail | ≤140 particles, spawn ≥13px move, mouse+touch, tap ripple |
+| trail | ≤140 particles, spawn ≥13px move, tap ripple; fine pointer only — never mounts on touch |
 | ticker | 42s linear loop desktop / 36s mobile bar, pause on hover |
 | CTAs | border/color beat 3.2s (fill-glow variant on motto primary), halt on hover |
 | spotlight | 320px radial amber .09 at cursor |
 | small map | yaw `sin(t·.00022)·0.3`, depth scale/opacity .35–1, drift amp 4 |
+| map tour | idle: selects the next node every 3.8s in graph order, wrapping; a hand-picked node holds 20s; frozen while a node is traced |
 | bg map | full rotation .0016/f, blur 5px, opacity .34, gated to `#map` proximity |
 | counters | 1.5s ease-out-cubic, once (JS — reduced jumps to final value) |
 | show-all | xtra cards fade+rise .5s on grid open |
@@ -66,13 +67,18 @@ wrap 1060px / 24px gutters · section pad 104px (72 mobile) · radius 12 (cards)
 | monogram | static dot-matrix canvas (no motion); redraws on fonts.ready + resize |
 | spark | rays scale-breathe 2.6s staggered (CSS); GSAP `+=360` 1.5s power2.inOut every ~8s |
 | life tiles | photo cross-fade 1s + shuffle every 3.8s (JS — reduced holds the lead frame); steam dashes 2.6s loop (→1.2s hover); ride route draws 1.1s on hover; wheel spokes 1.2s/180°, aperture .6s/60°, book crown/bulb/spine hovers .3–1s; live-dot pulse 2.4s (see caret/dots) |
+| credential badge | idle `saturate(.35) opacity(.75)` → full official color on hover/focus-visible, .3s ease (a filter, not an animation) |
 
-Reduced motion: reveals instant; word static "adoption."; orb one frame; trail/bg map/
+Reduced motion: the map tour never starts (an unasked-for change of content is motion too —
+the panel keeps whatever the visitor last picked); reveals instant; word static "adoption.";
+orb one frame; trail/bg map/
 ticker/beats/spark loops off; counters show final values immediately; card hover fills
 (dgfill/tk-mover) and show-all fadeup off; edu/hack/toolbox glyph hovers and the fdot/spinme/
 tok loops off (monograms are static, unaffected); the life section freezes — the photo
 shuffle interval short-circuits (holds the lead frame + its EXIF), steam/ride-draw/wheel/
-aperture/book hovers and the live-dot pulse are stilled by the CSS net.
+aperture/book hovers and the live-dot pulse are stilled by the CSS net. The credential badge
+is the one item that net cannot reach (its idle is a filter, not a transition duration), so
+globals clears it explicitly: full official color, static, nothing left to bloom.
 
 ## Never
 

@@ -20,6 +20,8 @@ export interface Hackathon {
   body: string;
   skills: string[];
   links?: HackLink[];
+  /** Renders the credential row (<AwardRow>) inside the card — Nebius only (013). */
+  award?: boolean;
 }
 
 export const HACKATHONS: Hackathon[] = [
@@ -47,6 +49,7 @@ export const HACKATHONS: Hackathon[] = [
     title: "The geofence twin, under deadline",
     body: "Built solo with the spec-driven agent framework and shipped ahead of the deadline — the same system that opens this portfolio, forged as a pressure test.",
     skills: ["digital twins", "sparql", "serverless"],
+    award: true,
     links: [
       { kind: "case", href: "/work/geofence-twin", label: "read the case →" },
       { kind: "external", key: "geofenceArticle", label: "the article ↗" },

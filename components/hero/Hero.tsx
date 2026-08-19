@@ -34,6 +34,12 @@ export function Hero() {
           <span className="mb-[14px] block font-mono text-[12.5px] tracking-[.02em] text-amber">
             // ai engineer · entrepreneur · enschede, nl
           </span>
+          {/* 013: the human-readable name, directly above the statement. Deliberately
+              STATIC — no reveal, no mask-slide — so it is legible in the first frame, on
+              the first screen, with nothing to kill under reduced motion. */}
+          <span className="mb-[10px] block font-mono text-[15px] font-medium tracking-[.04em] text-ink">
+            Ivan Mikheev
+          </span>
           <h1 className="font-mono text-[clamp(2.5rem,7.2vw,5.2rem)] font-semibold leading-[1.06] tracking-[-.03em] text-ink">
             <span className="hl">
               <span>I engineer</span>
