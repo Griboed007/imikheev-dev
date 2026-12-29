@@ -71,3 +71,8 @@ the proposal's final task group, on a Vercel preview URL. A green Track A alone 
   Reconciled: tokens live in `tailwind.config.ts` (single source), loaded via
   `@config "../tailwind.config.ts"` in `globals.css`; raw CSS vars mirrored into `:root`
   and guarded by a parity test. Consider updating the stack note to say so.
+- (2026-12) Mobile hero showed a ~135px void above the first line: `.hero` was `min-height: 100vh`
+  + `align-items: center` *below* 76px of fixed bars, so it overshot the first screen and centered
+  a short copy block in the slack. On phones `100vh` also includes the area behind the address
+  bar. Full-screen sections that sit under fixed bars: subtract the bars, use `svh` (with a `vh`
+  fallback declared first), and top-align when the content is shorter than the screen (016).

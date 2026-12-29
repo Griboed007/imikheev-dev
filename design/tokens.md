@@ -40,6 +40,8 @@ Status chips: shipped/delivered=teal · live/advising/piloted=amber · sunset/ex
 
 wrap 1060px / 24px gutters · section pad 104px (72 mobile) · radius 12 (cards) 10 (sub)
 6 (chips) · fixed statusline 38px + 2px progress · `scroll-margin-top` on anchors.
+Mobile hero (≤760px, 016): copy top-aligned, 40px under the tickbar; `min-height: calc(100svh - 76px)`
+(76 = 38 statusline + 38 tickbar; `vh` fallback first). Desktop stays `100vh`, centered.
 
 ## Motion (complete inventory — every item is in the reduced-motion kill list)
 

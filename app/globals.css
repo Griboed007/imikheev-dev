@@ -204,11 +204,17 @@ button {
   }
 }
 
-/* ≤760px: dimmer dot-grid, no top pad (the tickbar sits above instead). */
+/* ≤760px: dimmer dot-grid. The tickbar sits above instead of the 38px top pad, and the copy
+ * is TOP-aligned (016): centering it in a full-viewport hero left a ~135px void under the
+ * bars. 76px = 38px statusline + 38px tickbar; `svh` (small viewport) so the hero fits the
+ * first screen even while the browser's address bar is showing — `vh` first as the fallback. */
 @media (max-width: 760px) {
   .hero {
     background-image: radial-gradient(rgba(237, 230, 218, .03) 1px, transparent 1px);
-    padding-top: 0;
+    padding-top: 40px;
+    align-items: flex-start;
+    min-height: calc(100vh - 76px);
+    min-height: calc(100svh - 76px);
   }
 }
 
