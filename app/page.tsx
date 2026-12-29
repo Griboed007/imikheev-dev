@@ -4,7 +4,6 @@ import { Hero } from "@/components/hero/Hero";
 import { StarTrail } from "@/components/hero/StarTrail";
 import { BgMap } from "@/components/map/BgMap";
 import { SystemMapSection } from "@/components/map/SystemMapSection";
-import { CounterBand } from "@/components/cards/CounterBand";
 import { WorkSection } from "@/components/cards/WorkSection";
 import { StorySection } from "@/components/story/StorySection";
 import { EducationSection } from "@/components/education/EducationSection";
@@ -29,7 +28,6 @@ export default function Home() {
         <Tickbar items={ticker} />
         <Hero />
         <SystemMapSection />
-        <CounterBand />
         <WorkSection />
         <StorySection />
         <EducationSection />

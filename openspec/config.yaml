@@ -10,7 +10,7 @@ context: |
   **Positioning:** "I engineer adoption" — interfaces between intelligent systems and the
   people who use them: protocols, products, teams.
 
-  **Sections (routes):** `/` (hero, map, band, work, story, education, hackathons, methods,
+  **Sections (routes):** `/` (hero, map, work, story, education, hackathons, methods,
   statusline, life, motto) · `/work/[slug]` (field-manual case pages) ·
   `/methods/[slug]` (framework + future methods) · `/cv.pdf`.
 

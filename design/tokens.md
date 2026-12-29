@@ -58,7 +58,6 @@ wrap 1060px / 24px gutters · section pad 104px (72 mobile) · radius 12 (cards)
 | small map | yaw `sin(t·.00022)·0.3`, depth scale/opacity .35–1, drift amp 4 |
 | map tour | idle: selects the next node every 3.8s in graph order, wrapping; a hand-picked node holds 20s; frozen while a node is traced |
 | bg map | full rotation .0016/f, blur 5px, opacity .34, gated to `#map` proximity |
-| counters | 1.5s ease-out-cubic, once (JS — reduced jumps to final value) |
 | show-all | xtra cards fade+rise .5s on grid open |
 | glyph hovers | .45–.5s same bezier (drill, waves, fan, cells, board chip, spokes 1.2s/180°, aperture .6s/60°) |
 | edu glyphs | hover .5s same bezier: AR cube lift, stack assemble (b2/b3), integration diamond fill |
@@ -72,7 +71,7 @@ wrap 1060px / 24px gutters · section pad 104px (72 mobile) · radius 12 (cards)
 Reduced motion: the map tour never starts (an unasked-for change of content is motion too —
 the panel keeps whatever the visitor last picked); reveals instant; word static "adoption.";
 orb one frame; trail/bg map/
-ticker/beats/spark loops off; counters show final values immediately; card hover fills
+ticker/beats/spark loops off; card hover fills
 (dgfill/tk-mover) and show-all fadeup off; edu/hack/toolbox glyph hovers and the fdot/spinme/
 tok loops off (monograms are static, unaffected); the life section freezes — the photo
 shuffle interval short-circuits (holds the lead frame + its EXIF), steam/ride-draw/wheel/

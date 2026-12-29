@@ -1,4 +1,4 @@
-# Changes 001–014
+# Changes 001–015
 
 Each folder holds one `proposal.md` following the anatomy in
 `content/methods/spec-driven-agents.md` §3: Why · What Changes · Impact (incl. what is
@@ -11,3 +11,7 @@ Numbering notes: 012 (identity block — portrait, whoami, proof strip) was neve
 waits on the portrait asset, and 013 delivered its "name visible" requirement early. 014 was
 written after implementation, from an operator-directed live session — the exception, not the
 pattern: a proposal normally precedes its code.
+
+015 removes the counter band delivered by 005 (an owner decision to drop the strip; the figures
+remain evidenced in the work cards and case pages). It supersedes 005's "Counter band"
+requirement; the archived 005 proposal is left as history.

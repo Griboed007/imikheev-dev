@@ -328,38 +328,7 @@ button {
   }
 }
 
-/* ---------- counter band + work cards (005) — ported from mockup .band / .cards ---------- */
-
-/* Counter band: full-width. Figures are teal (verified outcomes); `.live` is amber (now) —
- * the color-semantics split (root CLAUDE.md), enforced in review. */
-.band {
-  background: var(--panel);
-  border-top: 1px solid var(--line);
-  border-bottom: 1px solid var(--line);
-}
-.band-wrap {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 32px;
-  padding: 72px 0;
-}
-.big .num {
-  font-family: var(--mono);
-  font-weight: 600;
-  font-size: clamp(2.2rem, 5vw, 3.6rem);
-  letter-spacing: -0.02em;
-  color: var(--teal);
-  line-height: 1.1;
-}
-.big.live .num {
-  color: var(--amber);
-}
-.big .lbl {
-  font-family: var(--mono);
-  font-size: 11.5px;
-  color: var(--ink-mute);
-  margin-top: 8px;
-}
+/* ---------- work cards (005) — ported from mockup .cards ---------- */
 
 /* Cards grid + cursor-spotlight base (--mx/--my written by the Card client component). */
 .cards {
@@ -1918,15 +1887,14 @@ button.ext {
 /*
  * Reduced-motion kill switch (tokens.md §motion — a requirement, not polish).
  * Neutralizes every transition/animation/loop globally — including the card hover fills
- * (dgfill / tk-mover), the show-all fadeup, the counter band, the toolbox glyphs
+ * (dgfill / tk-mover), the show-all fadeup, the toolbox glyphs
  * (the token-rail loop and every method-card hover), the spark (ray breathing + the
  * cursor blink; the GSAP spin is additionally gated off in <Spark> via useReducedMotion),
  * and the whole life section (photo cross-fade, steam, ride-draw, wheel/aperture/book
  * turns, the live-dot pulse; the shuffle setInterval is additionally short-circuited in
  * <IgShuffle> via useReducedMotion so no frame swap fires).
- * The count-up is JS-driven so the CSS net can't reach it: <CounterBand> branches on reduced
- * motion and jumps straight to the final values. Other per-component logic (<Reveal>,
- * <WordCycle>, <Orb>) also renders its final state directly, and <StarTrail> does not mount.
+ * Per-component logic the CSS net can't reach (<Reveal>, <WordCycle>, <Orb>) renders its
+ * final state directly, and <StarTrail> does not mount.
  */
 @media (prefers-reduced-motion: reduce) {
   *,
