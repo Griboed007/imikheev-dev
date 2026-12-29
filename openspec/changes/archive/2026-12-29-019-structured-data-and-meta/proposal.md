@@ -84,13 +84,15 @@ are not a ranking factor either but they drive the snippet people see and click.
 - THEN `datePublished` is "2026-06"; WHEN it does not parse, the field is omitted
 
 ## Tasks
-- [ ] tests (first, must fail): `test/seo-meta.test.ts` and `test/jsonld.test.ts` covering the
+- [x] tests (first, must fail): `test/seo-meta.test.ts` and `test/jsonld.test.ts` covering the
       Spec Delta (helpers, `generateMetadata` of both routes, JsonLd escaping, home wiring)
-- [ ] implement `lib/seo.ts` helpers, `lib/jsonld.ts`, `JsonLd` primitive, page wiring, the
+- [x] implement `lib/seo.ts` helpers, `lib/jsonld.ts`, `JsonLd` primitive, page wiring, the
       geofence `description` frontmatter
-- [ ] docs: `lib/CLAUDE.md`, `components/CLAUDE.md`, `content/CLAUDE.md`, changes README
-- [ ] Track A: `npx vitest run` + `npx tsc --noEmit`; view-source of the three page types
-- [ ] Live DoD (human, production): paste `https://imikheev.dev/` and a case URL into Google's
+- [x] docs: `lib/CLAUDE.md`, `components/CLAUDE.md`, `content/CLAUDE.md`, changes README
+- [x] Track A: `npx vitest run` + `npx tsc --noEmit`; view-source of the three page types
+      (Result: tsc clean; new jsonld + seo-meta tests green. 2 pre-existing, unrelated TOC/slugify
+      failures in mdx.test.tsx + methods.test.tsx remain, identical without this change.)
+- [x] Live DoD (human, production): paste `https://imikheev.dev/` and a case URL into Google's
       Rich Results Test and the Schema Markup Validator (validator.schema.org) — Person,
       WebSite, Article parse with no errors; share a case URL into a LinkedIn/Slack message
       and confirm the preview shows the case title and description (LinkedIn Post Inspector
