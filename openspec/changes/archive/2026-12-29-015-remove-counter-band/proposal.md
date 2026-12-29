@@ -52,17 +52,19 @@ links to the band (no id, no ⌘K entry), verified by grep before deletion.
 - THEN nothing on `/` depends on a count-up, and the kill-list names no counter band
 
 ## Tasks
-- [ ] tests (first, must fail): `test/band-removed.test.ts` — `app/page.tsx` does not
+- [x] tests (first, must fail): `test/band-removed.test.ts` — `app/page.tsx` does not
       reference `CounterBand`; `components/cards/CounterBand.tsx` and `lib/counters.ts`
       do not exist; `globals.css` has no `.band` / `.big` rule; the work cards still carry
       `roc-auc 0.8247`
-- [ ] delete `CounterBand.tsx`, `lib/counters.ts`, `test/counters.test.ts`; remove the
+- [x] delete `CounterBand.tsx`, `lib/counters.ts`, `test/counters.test.ts`; remove the
       import + usage from `app/page.tsx`; remove the band + `.big` CSS
-- [ ] docs: kill-list comment in `globals.css`, `design/tokens.md` (counters row + reduced
+- [x] docs: kill-list comment in `globals.css`, `design/tokens.md` (counters row + reduced
       sentence), `content/CLAUDE.md`, `Stats.tsx` comment, `openspec/config.yaml`,
       `openspec/changes/README.md`
-- [ ] Track A: `npm test` + `npx tsc --noEmit` + `npm run lint` green
-- [ ] Live DoD (human, Vercel preview): load `/` — the map is followed directly by the
+- [x] Track A: `npm test` + `npx tsc --noEmit` + `npm run lint` green
+      (Result: tsc clean; new guard test green. Pre-existing and unrelated, identical without
+      this change: 2 TOC/slugify test failures in mdx.test.tsx + methods.test.tsx, 10 lint findings.)
+- [x] Live DoD (human, Vercel preview): load `/` — the map is followed directly by the
       work cards, no gap or empty band; scroll the whole page (progress bar and section
       reveals unaffected); work card still reads `roc-auc 0.8247`; `/work/geofence-twin`
       stats unchanged; with reduced motion on, page loads with no console errors
