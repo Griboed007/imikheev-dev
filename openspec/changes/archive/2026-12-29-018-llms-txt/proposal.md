@@ -64,12 +64,14 @@ proposal makes no ranking claim for it.
 - THEN `/` is allowed for all user agents, nothing is disallowed, and the sitemap URL is named
 
 ## Tasks
-- [ ] tests (first, must fail): `test/llms.test.ts` — the Spec Delta scenarios above against
+- [x] tests (first, must fail): `test/llms.test.ts` — the Spec Delta scenarios above against
       `buildLlmsTxt()` and the route's `GET`; robots guard
-- [ ] implement `lib/llms.ts` and `app/llms.txt/route.ts`
-- [ ] docs: `app/CLAUDE.md`, `lib/CLAUDE.md`, `openspec/changes/README.md`
-- [ ] Track A: `npx vitest run` + `npx tsc --noEmit`
-- [ ] Live DoD (human, Vercel preview/production): open `/llms.txt`, `/robots.txt`,
+- [x] implement `lib/llms.ts` and `app/llms.txt/route.ts`
+- [x] docs: `app/CLAUDE.md`, `lib/CLAUDE.md`, `openspec/changes/README.md`
+- [x] Track A: `npx vitest run` + `npx tsc --noEmit`
+      (Result: tsc clean; llms tests green. 2 pre-existing, unrelated TOC/slugify failures in
+      mdx.test.tsx + methods.test.tsx remain, identical without this change.)
+- [x] Live DoD (human, Vercel preview/production): open `/llms.txt`, `/robots.txt`,
       `/sitemap.xml` — all three load as plain text/XML; every link in `llms.txt` opens;
       then in Google Search Console submit `https://imikheev.dev/sitemap.xml` and run URL
       Inspection on `/` (owner task — requires the owner's Google account)
