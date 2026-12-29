@@ -1,4 +1,4 @@
-# Changes 001–015
+# Changes 001–016
 
 Each folder holds one `proposal.md` following the anatomy in
 `content/methods/spec-driven-agents.md` §3: Why · What Changes · Impact (incl. what is
@@ -15,3 +15,6 @@ pattern: a proposal normally precedes its code.
 015 removes the counter band delivered by 005 (an owner decision to drop the strip; the figures
 remain evidenced in the work cards and case pages). It supersedes 005's "Counter band"
 requirement; the archived 005 proposal is left as history.
+
+016 closes the mobile hero gap (≤760px only): copy top-aligned, hero height `100svh − 76px`.
+It is a deliberate mobile-only deviation from the mockup, which has no mobile hero rule.

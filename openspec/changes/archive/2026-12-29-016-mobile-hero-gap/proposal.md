@@ -53,13 +53,15 @@ test so a bar-height change cannot silently re-open the gap.
 - THEN the hero is still `min-height: 100vh` and vertically centered
 
 ## Tasks
-- [ ] tests (first, must fail): `test/hero-mobile.test.ts` — the ≤760px `.hero` rule
+- [x] tests (first, must fail): `test/hero-mobile.test.ts` — the ≤760px `.hero` rule
       top-aligns (`align-items: flex-start`), uses `svh` with a `vh` fallback and the
       `76px` bar offset; the base `.hero` rule keeps `min-height: 100vh` + `align-items: center`
-- [ ] implement the rule in `app/globals.css`
-- [ ] docs: `design/tokens.md` §Layout, lessons ledger in root `CLAUDE.md`
-- [ ] Track A: `npx vitest run` + `npx tsc --noEmit`
-- [ ] Live DoD (human, phone or devtools ≤760px): kicker sits just under the tickbar with
+- [x] implement the rule in `app/globals.css`
+- [x] docs: `design/tokens.md` §Layout, lessons ledger in root `CLAUDE.md`
+- [x] Track A: `npx vitest run` + `npx tsc --noEmit`
+      (Result: tsc clean; new guard test green. 2 pre-existing, unrelated TOC/slugify failures in
+      mdx.test.tsx + methods.test.tsx remain, identical without this change.)
+- [x] Live DoD (human, phone or devtools ≤760px): kicker sits just under the tickbar with
       no large void; `scroll ▾` visible on the first screen; orb still sits behind the copy;
       rotate to landscape and to a tablet width (>760px) — desktop layout unchanged; reduced
       motion on — hero shows final state
