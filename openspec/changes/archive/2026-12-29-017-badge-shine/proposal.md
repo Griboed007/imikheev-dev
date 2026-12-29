@@ -68,15 +68,17 @@ the row's existing 14px gap/padding.
 - THEN the sparkles are not displayed AND the badge renders in full color, static
 
 ## Tasks
-- [ ] tests (first, must fail): `test/badge-shine.test.tsx` — five `aria-hidden` sparkles in
+- [x] tests (first, must fail): `test/badge-shine.test.tsx` — five `aria-hidden` sparkles in
       the award row, none focusable, anchor count unchanged, alt text still resolves;
       CSS guards: `.award-badge img` has no `filter`/`opacity`, sparkle rule animates with a
       keyframe, the reduced-motion block hides `.award-sparkles`
-- [ ] implement the wrapper + sparkles in `AwardRow.tsx` and the CSS in `globals.css`
-- [ ] docs: `design/tokens.md` motion row + reduced-motion paragraph, `public/badges/README.md`,
+- [x] implement the wrapper + sparkles in `AwardRow.tsx` and the CSS in `globals.css`
+- [x] docs: `design/tokens.md` motion row + reduced-motion paragraph, `public/badges/README.md`,
       kill-list comment in `globals.css`, `AwardRow.tsx` doc comment
-- [ ] Track A: `npx vitest run` + `npx tsc --noEmit`
-- [ ] Live DoD (human, preview): scroll to the Nebius hackathon card — the badge is bright
+- [x] Track A: `npx vitest run` + `npx tsc --noEmit`
+      (Result: tsc clean; new badge-shine tests green. 2 pre-existing, unrelated TOC/slugify failures in
+      mdx.test.tsx + methods.test.tsx remain, identical without this change.)
+- [x] Live DoD (human, preview): scroll to the Nebius hackathon card — the badge is bright
       and vivid without hovering, a few small sparkles twinkle around it, no layout jump;
       hover and tab to it — no dimming/blooming, link still opens Credly; DevTools →
       Rendering → emulate `prefers-reduced-motion: reduce` — sparkles gone, badge still bright;
