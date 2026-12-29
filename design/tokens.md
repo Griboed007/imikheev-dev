@@ -68,7 +68,7 @@ Mobile hero (≤760px, 016): copy top-aligned, 40px under the tickbar; `min-heig
 | monogram | static dot-matrix canvas (no motion); redraws on fonts.ready + resize |
 | spark | rays scale-breathe 2.6s staggered (CSS); GSAP `+=360` 1.5s power2.inOut every ~8s |
 | life tiles | photo cross-fade 1s + shuffle every 3.8s (JS — reduced holds the lead frame); steam dashes 2.6s loop (→1.2s hover); ride route draws 1.1s on hover; wheel spokes 1.2s/180°, aperture .6s/60°, book crown/bulb/spine hovers .3–1s; live-dot pulse 2.4s (see caret/dots) |
-| credential badge | idle `saturate(.35) opacity(.75)` → full official color on hover/focus-visible, .3s ease (a filter, not an animation) |
+| credential badge | always full official color (no filter, no opacity — 017). 5 decorative four-point sparkles in `--ink`, `award-twinkle` 2.8s ease-in-out infinite, staggered 0–2.2s; `aria-hidden`, siblings of the image (never an effect on it) |
 
 Reduced motion: the map tour never starts (an unasked-for change of content is motion too —
 the panel keeps whatever the visitor last picked); reveals instant; word static "adoption.";
@@ -77,9 +77,8 @@ ticker/beats/spark loops off; card hover fills
 (dgfill/tk-mover) and show-all fadeup off; edu/hack/toolbox glyph hovers and the fdot/spinme/
 tok loops off (monograms are static, unaffected); the life section freezes — the photo
 shuffle interval short-circuits (holds the lead frame + its EXIF), steam/ride-draw/wheel/
-aperture/book hovers and the live-dot pulse are stilled by the CSS net. The credential badge
-is the one item that net cannot reach (its idle is a filter, not a transition duration), so
-globals clears it explicitly: full official color, static, nothing left to bloom.
+aperture/book hovers and the live-dot pulse are stilled by the CSS net. The credential badge is always
+full official color and static; its sparkles are hidden outright (`.award-sparkles { display: none }`).
 
 ## Never
 

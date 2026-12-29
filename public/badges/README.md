@@ -1,9 +1,9 @@
 # public/badges — third-party credentials
 
 Credential marks belong to the issuing organization. They ship **unmodified** in color and
-geometry (013 §Design): no recolor, no duotone, no palette adaptation. The only presentation
-liberty is a CSS filter at idle (`saturate(.35) opacity(.75)`), which clears completely on
-hover / keyboard focus — and under `prefers-reduced-motion: reduce` it never applies at all.
+geometry (013 §Design): no recolor, no duotone, no palette adaptation. Since 017 the badge is always full brightness — no filter, no opacity, no hover bloom. Sparkles
+are decorative sibling elements around it (never an effect on the image) and are hidden under
+`prefers-reduced-motion: reduce`.
 
 ## nebius-serverless-ai-champion
 

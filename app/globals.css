@@ -476,8 +476,15 @@ a.award-link:hover .award-text,
 a.award-link:focus-visible .award-text {
   color: var(--ink);
 }
-/* The credential ships in its OWN colors (013 §Design) — never recolored, only quieted. The
- * idle state is a filter, not an animation, so reduced motion can clear it outright below. */
+/* The credential ships in its OWN colors (013 §Design) — never recolored, masked or filtered.
+ * Since 017 it is always full brightness; the sparkles below are siblings, not effects on it. */
+.award-badge-wrap {
+  position: relative;
+  display: block;
+  flex: none;
+  width: 88px;
+  height: 88px;
+}
 .award-badge {
   display: block;
   flex: none;
@@ -491,15 +498,76 @@ a.award-link:focus-visible .award-text {
   max-width: none;
   width: 88px;
   height: 88px;
-  filter: saturate(0.35);
-  opacity: 0.75;
-  transition: filter 0.3s ease, opacity 0.3s ease;
 }
-.award-badge:hover img,
-a.award-link:hover .award-badge img,
-a.award-link:focus-visible .award-badge img {
-  filter: none;
-  opacity: 1;
+
+/* 017: small four-point sparkles around the prize. Decorative (aria-hidden, no pointer events),
+ * warm neutral --ink — teal/amber/clay carry meanings, and the badge's own palette must not be
+ * echoed outside it. Each twinkles on one shared keyframe set; delays stagger them so a couple
+ * are lit at a time. They overflow the 88px box slightly into the row's own gap. */
+.award-sparkles {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.award-spark {
+  position: absolute;
+  display: block;
+  width: 9px;
+  height: 9px;
+  background: var(--ink);
+  clip-path: polygon(50% 0, 62% 38%, 100% 50%, 62% 62%, 50% 100%, 38% 62%, 0 50%, 38% 38%);
+  opacity: 0;
+  transform: scale(0);
+  animation: award-twinkle 2.8s ease-in-out infinite;
+}
+.award-spark:nth-child(1) {
+  top: -3px;
+  left: 14px;
+  animation-delay: 0s;
+}
+.award-spark:nth-child(2) {
+  top: 8px;
+  right: -5px;
+  width: 7px;
+  height: 7px;
+  animation-delay: 0.9s;
+}
+.award-spark:nth-child(3) {
+  top: 44px;
+  left: -6px;
+  width: 7px;
+  height: 7px;
+  animation-delay: 1.7s;
+}
+.award-spark:nth-child(4) {
+  bottom: 12px;
+  right: -3px;
+  width: 10px;
+  height: 10px;
+  animation-delay: 0.4s;
+}
+.award-spark:nth-child(5) {
+  bottom: -2px;
+  left: 30px;
+  width: 6px;
+  height: 6px;
+  animation-delay: 2.2s;
+}
+@keyframes award-twinkle {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0) rotate(0deg);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+  65% {
+    opacity: 0;
+    transform: scale(0.3) rotate(90deg);
+  }
 }
 
 /* deckgen skin — blueprint blue (--dg-blue) confined to .card.dg (brand skins never leak). */
@@ -1896,7 +1964,8 @@ button.ext {
  * (dgfill / tk-mover), the show-all fadeup, the toolbox glyphs
  * (the token-rail loop and every method-card hover), the spark (ray breathing + the
  * cursor blink; the GSAP spin is additionally gated off in <Spark> via useReducedMotion),
- * and the whole life section (photo cross-fade, steam, ride-draw, wheel/aperture/book
+ * the credential badge's sparkles (hidden outright, below), and the whole life section
+ * (photo cross-fade, steam, ride-draw, wheel/aperture/book
  * turns, the live-dot pulse; the shuffle setInterval is additionally short-circuited in
  * <IgShuffle> via useReducedMotion so no frame swap fires).
  * Per-component logic the CSS net can't reach (<Reveal>, <WordCycle>, <Orb>) renders its
@@ -1919,12 +1988,9 @@ button.ext {
     opacity: 1 !important;
     transition: none !important;
   }
-  /* 013: the credential badge idles desaturated via a FILTER, which the blanket net above
-   * cannot reach (it only shortens transitions). Reduced motion gets the badge as issued:
-   * full official color, static, nothing to bloom. */
-  .award-badge img {
-    filter: none !important;
-    opacity: 1 !important;
-    transition: none !important;
+  /* 017: the badge sparkles are pure motion — not rendered at all. The badge itself is always
+   * full official color and static, so there is nothing left to clear. */
+  .award-sparkles {
+    display: none;
   }
 }
