@@ -4,6 +4,9 @@ import { renderCase, getCase, listCaseSlugs } from "@/lib/mdx";
 import { CaseLayout } from "@/components/case/CaseLayout";
 import { StatusChip } from "@/components/primitives/StatusChip";
 import { Ext } from "@/components/primitives/Ext";
+import { JsonLd } from "@/components/primitives/JsonLd";
+import { articleLd } from "@/lib/jsonld";
+import { caseDescription, pageMetadata } from "@/lib/seo";
 
 /** One static route per case file — shared slug source with the sitemap (lib/mdx). */
 export function generateStaticParams() {
@@ -18,13 +21,14 @@ export async function generateMetadata({
   const { slug } = await params;
   try {
     const { frontmatter } = getCase(slug);
-    // Bare title — the layout's `%s — Ivan Mikheev` template suffixes it. Canonical points
-    // at this route (overrides the layout's `/` default so cases don't self-canonicalize home).
-    return {
+    // Bare title — the layout's `%s — Ivan Mikheev` template suffixes it. pageMetadata writes
+    // canonical + OG + Twitter together so a case never previews as the home page (019).
+    return pageMetadata({
       title: frontmatter.title,
-      description: `${frontmatter.role} · ${frontmatter.context}`,
-      alternates: { canonical: `/work/${slug}` },
-    };
+      description: caseDescription(slug),
+      path: `/work/${slug}`,
+      type: "article",
+    });
   } catch {
     return {};
   }
@@ -63,6 +67,14 @@ export default async function CasePage({
   ];
   return (
     <main className="relative z-[1]">
+      <JsonLd
+        data={articleLd({
+          path: `/work/${slug}`,
+          headline: fm.title,
+          description: caseDescription(slug),
+          when: fm.when,
+        })}
+      />
       <CaseLayout base="work" slug={slug} title={fm.title} meta={meta} toc={rendered.toc}>
         {rendered.content}
       </CaseLayout>

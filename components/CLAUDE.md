@@ -1,6 +1,6 @@
 # components/ — atomic design
 
-- `primitives/` (atoms): Wrap, Section, Reveal, StatusChip, Pill, Ext, Toast.
+- `primitives/` (atoms): Wrap, Section, Reveal, StatusChip, Pill, Ext, Toast, JsonLd (ld+json, `<` escaped).
 - `shell/`: Statusline, Tickbar, CmdK, Progress, Footer.
 - `hero/`, `map/`, `cards/`, `case/`, `story/`, `education/`, `hackathons/`,
   `methods/`, `statusline-showcase/`, `life/`, `motto`.

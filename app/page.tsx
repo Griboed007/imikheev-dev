@@ -12,6 +12,8 @@ import { MethodsSection } from "@/components/methods/MethodsSection";
 import { StatuslineShowcase } from "@/components/statusline-showcase/StatuslineShowcase";
 import { LifeSection } from "@/components/life/LifeSection";
 import { Motto } from "@/components/motto";
+import { JsonLd } from "@/components/primitives/JsonLd";
+import { siteGraph } from "@/lib/jsonld";
 
 /**
  * Home. Layering (the v0.7 fix): BgMap is a fixed canvas at z-0, StarTrail a fixed canvas
@@ -22,6 +24,7 @@ export default function Home() {
   const ticker = getTicker();
   return (
     <>
+      <JsonLd data={siteGraph()} />
       <BgMap />
       <StarTrail />
       <main className="relative z-[1]">

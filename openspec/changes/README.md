@@ -1,4 +1,4 @@
-# Changes 001–018
+# Changes 001–019
 
 Each folder holds one `proposal.md` following the anatomy in
 `content/methods/spec-driven-agents.md` §3: Why · What Changes · Impact (incl. what is
@@ -25,3 +25,6 @@ It is a deliberate mobile-only deviation from the mockup, which has no mobile he
 
 018 adds `/llms.txt` (generated from the same sources as the routes; omits email/Instagram) and a
 crawler-access guard test. Sitemap and robots, shipped in 011, were audited and left unchanged.
+
+019 adds JSON-LD (WebSite + Person on home, Article on case/method pages) and fixes per-page
+metadata: unique descriptions, and case/method pages no longer emit the home page's og:url/og:title.

@@ -36,6 +36,8 @@ export const mdxComponents = {
 
 export interface CaseFrontmatter {
   title: string;
+  /** Optional hand-written meta description (019); else derived from the body's first sentence. */
+  description?: string;
   role: string;
   context: string;
   when: string;

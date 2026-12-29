@@ -1,6 +1,7 @@
 import { abs } from "./site";
 import { links } from "./links";
-import { baseMetadata } from "./seo";
+import { TAGLINE } from "./seo";
+import { firstParagraph, firstSentence } from "./text";
 import { getCase, getMethod, listCaseSlugs, listMethodSlugs } from "./mdx";
 
 /**
@@ -12,26 +13,9 @@ import { getCase, getMethod, listCaseSlugs, listMethodSlugs } from "./mdx";
 
 const NAME = "Ivan Mikheev";
 // The hero kicker's facts + the site's own meta description — no new claims invented here.
-const SUMMARY = `AI engineer and entrepreneur based in Enschede, NL. ${
-  baseMetadata.description ?? ""
-} This site is a digital twin of Ivan's work: every moving element maps to live state.`;
+const SUMMARY = `AI engineer and entrepreneur based in Enschede, NL. ${TAGLINE} This site is a digital twin of Ivan's work: every moving element maps to live state.`;
 
-/** First sentence of a markdown paragraph, emphasis stripped, capped at 200 chars. */
-export function firstSentence(md: string): string {
-  const plain = md.replace(/[*_`]/g, "").replace(/\s+/g, " ").trim();
-  const m = /^(.+?[.!?])(\s|$)/.exec(plain);
-  const s = m ? m[1] : plain;
-  return s.length > 200 ? `${s.slice(0, 199).trimEnd()}…` : s;
-}
-
-/** First prose paragraph under the doc's h1 (skips headings, rules and blanks). */
-function firstParagraph(content: string): string {
-  const para = content
-    .split(/\n\s*\n/)
-    .map((b) => b.trim())
-    .find((b) => b && !b.startsWith("#") && !/^[-*_]{3,}$/.test(b));
-  return para ?? "";
-}
+export { firstSentence };
 
 const item = (name: string, url: string, desc?: string) =>
   `- [${name}](${url})${desc ? `: ${desc}` : ""}`;

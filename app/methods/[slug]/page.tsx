@@ -3,6 +3,9 @@ import type { Metadata } from "next";
 import { renderMethod, getMethod, listMethodSlugs } from "@/lib/mdx";
 import { CaseLayout } from "@/components/case/CaseLayout";
 import { StatusChip } from "@/components/primitives/StatusChip";
+import { JsonLd } from "@/components/primitives/JsonLd";
+import { articleLd } from "@/lib/jsonld";
+import { methodDescription, pageMetadata } from "@/lib/seo";
 
 /** One static route per governing doc — shared slug source with the sitemap (lib/mdx). */
 export function generateStaticParams() {
@@ -17,8 +20,13 @@ export async function generateMetadata({
   const { slug } = await params;
   try {
     const { title } = getMethod(slug);
-    // Bare title (layout template suffixes it); canonical at this route.
-    return { title, alternates: { canonical: `/methods/${slug}` } };
+    // Bare title (layout template suffixes it); canonical + OG + Twitter written together (019).
+    return pageMetadata({
+      title,
+      description: methodDescription(slug),
+      path: `/methods/${slug}`,
+      type: "article",
+    });
   } catch {
     return {};
   }
@@ -48,6 +56,13 @@ export default async function MethodPage({
   ];
   return (
     <main className="relative z-[1]">
+      <JsonLd
+        data={articleLd({
+          path: `/methods/${slug}`,
+          headline: rendered.title,
+          description: methodDescription(slug),
+        })}
+      />
       <CaseLayout
         base="methods"
         slug={slug}
