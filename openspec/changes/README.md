@@ -1,4 +1,4 @@
-# Changes 001–017
+# Changes 001–018
 
 Each folder holds one `proposal.md` following the anatomy in
 `content/methods/spec-driven-agents.md` §3: Why · What Changes · Impact (incl. what is
@@ -22,3 +22,6 @@ It is a deliberate mobile-only deviation from the mockup, which has no mobile he
 017 makes the credential badge always full brightness and adds decorative sparkles around it
 (CSS only, hidden under reduced motion). It supersedes 013's "quiet at idle / hover bloom";
 013's rule that the mark itself is never filtered, masked or recolored still stands.
+
+018 adds `/llms.txt` (generated from the same sources as the routes; omits email/Instagram) and a
+crawler-access guard test. Sitemap and robots, shipped in 011, were audited and left unchanged.

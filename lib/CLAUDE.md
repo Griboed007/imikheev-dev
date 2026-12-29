@@ -8,4 +8,5 @@
 - `canvas/` — orb + trail + bgmap math as pure, unit-testable functions (projection,
   pools) separate from the drawing components.
 - `mdx.ts` — MDX component map (Pipe, Stats, Changelog, Callout, RolesTable).
+- `llms.ts` — builds `/llms.txt` (018) from `lib/mdx` + `lib/links` + `lib/seo`; omits email/Instagram.
 - `motion.ts` — useReducedMotion + easing constants (single source with tokens.md).
